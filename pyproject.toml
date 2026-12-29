@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "segweave"
+version = "0.1.0"
+description = "Weave short AI-generated video segments into one clear, deliverable video."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "FOXing-007" },
+]
+keywords = ["ai-video", "ffmpeg", "video", "concat", "last-frame", "continuation"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Topic :: Multimedia :: Video",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+]
+
+[project.scripts]
+segweave = "segweave.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/FOXing-007/segweave"
+Repository = "https://github.com/FOXing-007/segweave"
+Issues = "https://github.com/FOXing-007/segweave/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/segweave"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
